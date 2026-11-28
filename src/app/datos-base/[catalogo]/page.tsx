@@ -58,42 +58,45 @@ export default async function CatalogoPage({ params, searchParams }: {
     </nav>
     {error ? <p role="alert" className="message error">No se pudo consultar el catálogo. Comprobá que PostgreSQL esté en ejecución y que la base esté preparada.</p>
       : <div className="workspace">
-        <section className={`panel form-panel${registro ? ' form-panel-edit' : ''}`}>
-          <div className="section-heading">
-            <span className="form-mark" aria-hidden="true">{registro ? '✎' : '+'}</span>
-            <h2>{registro ? `Editar ${singular}` : `Nueva ${singular}`}</h2>
+        <section className="panel records-panel" aria-labelledby="listado-titulo">
+          <div className="section-heading records-heading">
+            <h2 id="listado-titulo">{titulo} registradas</h2>
+            <span className="count">{registros.length} {registros.length === 1 ? 'registro' : 'registros'}</span>
+            {!registro && <a className="new-record-link" href="#ficha">Nueva {singular}</a>}
           </div>
-          {editar !== undefined && !registro && <p role="alert" className="message error">El registro solicitado ya no está disponible.</p>}
-          <RegistroForm key={registro?.id ?? 'alta'} catalogo={catalogo} registro={registro} facultades={facultades} />
-        </section>
-        <section className="panel records-panel">
-          <div className="section-heading"><h2>{titulo} registradas</h2><span className="count" aria-label={`${registros.length} registros`}>{registros.length}</span></div>
           <form action={ruta} className="search">
             <div className="field">
               <label htmlFor="q">Buscar por código o nombre</label>
-              <input key={filtro} id="q" name="q" defaultValue={filtro} maxLength={150} />
+              <input key={filtro} id="q" name="q" defaultValue={filtro} maxLength={150} placeholder="Código o nombre" />
             </div>
             <button type="submit" className="search-button">Buscar</button>
             {filtro && <Link href={ruta}>Limpiar</Link>}
           </form>
           {registros.length === 0 ? <p className="empty">{filtro ? 'No se encontraron coincidencias.' : 'Todavía no hay registros.'}</p>
-            : <div className="table-scroll"><table>
+            : <div className="table-scroll"><table className={esCarrera ? 'tabla-carreras' : undefined}>
               <thead><tr>
                 <th scope="col">Código</th><th scope="col">Nombre</th>
                 {esCarrera && <th scope="col">Facultad</th>}
                 <th scope="col">Acciones</th>
               </tr></thead>
               <tbody>{registros.map(item => <tr key={item.id}>
-                <td className="codigo">{item.codigo}</td><td>{item.nombre}</td>
+                <td><span className="codigo">{item.codigo}</span></td><td className="registro-nombre">{item.nombre}</td>
                 {esCarrera && <td>{item.facultad}</td>}
                 <td><div className="row-actions">
-                  <Link className="edit-action" href={`${ruta}?${queryEditar(item.id)}`} aria-label={`Editar ${item.codigo}`}>Editar</Link>
+                  <Link className="edit-action" href={`${ruta}?${queryEditar(item.id)}#ficha`} aria-label={`Editar ${item.codigo}`}>Editar</Link>
                   <EliminarForm catalogo={catalogo} registro={item} />
                 </div></td>
               </tr>)}</tbody>
             </table></div>}
           {registros.some(item => item.codigo.startsWith('DEMO-')) &&
             <p className="records-note">Los códigos que comienzan con DEMO identifican datos ficticios.</p>}
+        </section>
+        <section id="ficha" className={`panel form-panel${registro ? ' form-panel-edit' : ''}`} aria-labelledby="ficha-titulo">
+          <div className="section-heading">
+            <h2 id="ficha-titulo">{registro ? `Editar ${singular}` : `Nueva ${singular}`}</h2>
+          </div>
+          {editar !== undefined && !registro && <p role="alert" className="message error">El registro solicitado ya no está disponible.</p>}
+          <RegistroForm key={registro?.id ?? 'alta'} catalogo={catalogo} registro={registro} facultades={facultades} />
         </section>
       </div>}
   </main>;
