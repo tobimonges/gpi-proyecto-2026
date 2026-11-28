@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { catalogos, esCatalogo, idRegistro, rutaCatalogo, type Registro } from '@/lib/catalogos';
+import { catalogos, esCatalogo, idRegistro, rutaCatalogo, type Catalogo, type Registro } from '@/lib/catalogos';
 import { listarRegistros, obtenerRegistro } from '@/lib/db';
 import { Ayuda } from '../../ayuda';
 import { EliminarForm, RegistroForm } from '../formularios';
@@ -34,11 +34,11 @@ export default async function CatalogoPage({ params, searchParams }: {
   }
   const queryEditar = (id: number) => new URLSearchParams({ ...(filtro ? { q: filtro } : {}), editar: String(id) }).toString();
 
-  return <main>
+  return <main className="catalog-page">
     <nav className="breadcrumbs" aria-label="Ubicación">
       <Link href="/">Menú principal</Link><span aria-hidden="true">/</span><Link href="/datos-base">Datos Base</Link>
     </nav>
-    <div className="page-heading">
+    <div className="page-heading catalog-heading">
       <h1>Catálogo de {titulo.toLowerCase()}</h1>
       <Ayuda titulo={`Manual de usuario · ${titulo}`}>
         <ol>
@@ -49,23 +49,31 @@ export default async function CatalogoPage({ params, searchParams }: {
         </ol>
       </Ayuda>
     </div>
-    <p className="intro">Los registros con código DEMO son datos ficticios de ejemplo.</p>
+    <nav aria-label="Cambiar de catálogo" className="catalog-nav">
+      {(Object.keys(catalogos) as Catalogo[]).map(item =>
+        <Link key={item} href={rutaCatalogo(item)} aria-current={item === catalogo ? 'page' : undefined}>
+          {catalogos[item].titulo}
+        </Link>
+      )}
+    </nav>
     {error ? <p role="alert" className="message error">No se pudo consultar el catálogo. Comprobá que PostgreSQL esté en ejecución y que la base esté preparada.</p>
       : <div className="workspace">
-        <section className="panel">
-          <h2>{registro ? `Editar ${singular}` : `Nueva ${singular}`}</h2>
+        <section className={`panel form-panel${registro ? ' form-panel-edit' : ''}`}>
+          <div className="section-heading">
+            <span className="form-mark" aria-hidden="true">{registro ? '✎' : '+'}</span>
+            <h2>{registro ? `Editar ${singular}` : `Nueva ${singular}`}</h2>
+          </div>
           {editar !== undefined && !registro && <p role="alert" className="message error">El registro solicitado ya no está disponible.</p>}
-          <p className="section-description">Completá los campos obligatorios.</p>
           <RegistroForm key={registro?.id ?? 'alta'} catalogo={catalogo} registro={registro} facultades={facultades} />
         </section>
-        <section className="panel">
-          <div className="section-heading"><h2>{titulo} registradas</h2><span className="count">{registros.length}</span></div>
+        <section className="panel records-panel">
+          <div className="section-heading"><h2>{titulo} registradas</h2><span className="count" aria-label={`${registros.length} registros`}>{registros.length}</span></div>
           <form action={ruta} className="search">
             <div className="field">
               <label htmlFor="q">Buscar por código o nombre</label>
               <input key={filtro} id="q" name="q" defaultValue={filtro} maxLength={150} />
             </div>
-            <button type="submit">Buscar</button>
+            <button type="submit" className="search-button">Buscar</button>
             {filtro && <Link href={ruta}>Limpiar</Link>}
           </form>
           {registros.length === 0 ? <p className="empty">{filtro ? 'No se encontraron coincidencias.' : 'Todavía no hay registros.'}</p>
@@ -79,11 +87,13 @@ export default async function CatalogoPage({ params, searchParams }: {
                 <td className="codigo">{item.codigo}</td><td>{item.nombre}</td>
                 {esCarrera && <td>{item.facultad}</td>}
                 <td><div className="row-actions">
-                  <Link href={`${ruta}?${queryEditar(item.id)}`} aria-label={`Editar ${item.codigo}`}>Editar</Link>
+                  <Link className="edit-action" href={`${ruta}?${queryEditar(item.id)}`} aria-label={`Editar ${item.codigo}`}>Editar</Link>
                   <EliminarForm catalogo={catalogo} registro={item} />
                 </div></td>
               </tr>)}</tbody>
             </table></div>}
+          {registros.some(item => item.codigo.startsWith('DEMO-')) &&
+            <p className="records-note">Los códigos que comienzan con DEMO identifican datos ficticios.</p>}
         </section>
       </div>}
   </main>;
