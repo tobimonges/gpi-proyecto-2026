@@ -42,8 +42,9 @@ export function RegistroForm({ catalogo, registro, facultades }: {
     <fieldset disabled={pendiente}>
       <div className="field">
         <label htmlFor="codigo">Código</label>
-        <input id="codigo" name="codigo" required maxLength={30} value={codigo} onChange={e => setCodigo(e.target.value)} />
-        <span className="hint">Hasta 30 caracteres. Se guarda en mayúsculas.</span>
+        <input id="codigo" name="codigo" aria-describedby="codigo-ayuda"
+          required maxLength={30} value={codigo} onChange={e => setCodigo(e.target.value)} />
+        <span className="hint" id="codigo-ayuda">Hasta 30 caracteres. Se guarda en mayúsculas.</span>
       </div>
       <div className="field">
         <label htmlFor="nombre">Nombre de la {singular}</label>
