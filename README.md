@@ -1,6 +1,6 @@
 # Gestión de Mallas Curriculares · Grupo Alpha
 
-El primer incremento implementa **Datos Base**. Desde el menú principal se pueden dar de alta, buscar, editar y eliminar facultades, modalidades, carreras y materias. Los cambios se guardan en PostgreSQL.
+El menú principal da acceso a **Datos Base** y **Mallas Curriculares**. Los catálogos de Datos Base alimentan los planes de estudio. Ambos módulos guardan los cambios en PostgreSQL.
 
 ## Ponerlo en funcionamiento en Windows
 
@@ -39,6 +39,15 @@ Creá la base `GPI` en el PostgreSQL de ese equipo y configurá `.env`. El arran
 
 Presioná **F1** con la página enfocada o usá **Ayuda F1** para abrir el manual de la pantalla.
 
+## Usar Mallas Curriculares
+
+1. Entrá en **Mallas Curriculares** desde el menú. Buscá por código, nombre, carrera o modalidad, o usá **Nueva malla** para crear un plan.
+2. Abrí la malla y agregá materias del catálogo indicando su período.
+3. Seleccioná una materia para moverla de período o marcar sus prerrequisitos. Todas las correlatividades seleccionadas son obligatorias.
+4. Usá **Editar ficha** para cambiar los datos del plan. Para eliminarlo, quitá primero sus materias. Si una materia participa en correlatividades, retiralas antes de quitarla.
+
+La ayuda por **F1** está disponible en el listado, el alta y el detalle del plan.
+
 ## Qué incluye la base
 
 | Archivo | Uso |
@@ -63,7 +72,7 @@ npm run build
 
 `test:db` crea una base temporal con nombre `malla_test_...`, prueba las reglas y elimina únicamente esa base. No modifica las materias de trabajo. Incluye pruebas con dos conexiones para evitar ciclos creados simultáneamente.
 
-La prueba web recorre el menú, F1, las cuatro operaciones de cada catálogo, los duplicados y el rechazo de una baja con dependencias. Usa registros temporales que borra al finalizar. Por defecto usa el puerto 3000. Elegí otro con `PLAYWRIGHT_PORT` y usá `PLAYWRIGHT_PRODUCTION=1` para probar también el arranque de producción.
+Las pruebas web recorren Datos Base y Mallas Curriculares. Verifican F1, alta, consulta, edición, eliminación, períodos, persistencia y rechazo de bajas con dependencias y correlatividades cíclicas. Usan registros temporales que borran al finalizar. Por defecto usan el puerto 3000. Elegí otro con `PLAYWRIGHT_PORT` y usá `PLAYWRIGHT_PRODUCTION=1` para probar también el arranque de producción.
 
 ```powershell
 npx playwright install chromium
@@ -96,13 +105,7 @@ Antes de comenzar una tarea, actualizar el código y crear una rama. Al terminar
 
 ## Qué sigue
 
-1. **Alicia y Elías:** confirmar reglas y datos de una malla real con los interesados.
-2. **Guadalupe y Christopher:** revisar el modelo y explicar las relaciones al equipo.
-3. **Elías y Christopher:** recrear la base, revisar SQL y adaptar las reglas que se confirmen.
-4. **Tobías:** repetir las pruebas en su equipo y registrar los resultados.
-5. **Álvaro:** revisar la copia del Gantt y actualizarla según el trabajo aceptado por el equipo.
-
-El siguiente incremento se centra en la edición de mallas y sus correlatividades. Esta versión se ejecuta localmente en la computadora que abre el script.
+El siguiente incremento incorpora **Consulta y Reportes**, con visualización de la malla terminada y exportación a PDF.
 
 ## Archivos del primer incremento
 

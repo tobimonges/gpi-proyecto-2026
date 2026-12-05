@@ -6,10 +6,10 @@ export default function Home() {
     <section className="home-banner" aria-labelledby="menu-titulo">
       <div className="home-banner-copy">
         <h1 id="menu-titulo">Menú principal</h1>
-        <p>Administrá los catálogos que dan forma a las mallas curriculares de la universidad.</p>
+        <p>Administrá catálogos académicos y organizá los planes de estudio de cada carrera.</p>
       </div>
       <Ayuda titulo="Manual de usuario · Menú principal">
-        <p>Seleccioná Datos Base para consultar y mantener los catálogos utilizados en las mallas curriculares.</p>
+        <p>Entrá en Datos Base para mantener los catálogos o en Mallas Curriculares para organizar materias por período y definir correlatividades.</p>
       </Ayuda>
       <div className="malla-ilustracion" aria-hidden="true">
         <div className="malla-columna"><i /><i /><i /></div>
@@ -17,12 +17,20 @@ export default function Home() {
         <div className="malla-columna"><i /><i /><i /></div>
       </div>
     </section>
-    <nav aria-label="Módulos del sistema" className="menu">
+    <nav aria-label="Módulos del sistema" className="menu home-modules">
       <Link className="panel menu-link module-link" href="/datos-base">
         <span className="catalog-icon icon-module" aria-hidden="true"><i /><i /><i /><i /></span>
         <div>
           <h2>Datos Base</h2>
           <p>Facultades, modalidades, carreras y materias.</p>
+        </div>
+        <span className="menu-arrow" aria-hidden="true">→</span>
+      </Link>
+      <Link className="panel menu-link module-link" href="/mallas">
+        <span className="catalog-icon icon-mallas" aria-hidden="true"><i /><i /><i /><i /></span>
+        <div>
+          <h2>Mallas Curriculares</h2>
+          <p>Planes, períodos y correlatividades.</p>
         </div>
         <span className="menu-arrow" aria-hidden="true">→</span>
       </Link>
