@@ -60,6 +60,7 @@ test('Mallas Curriculares persiste el plan, sus períodos y correlatividades', a
     }
 
     await page.getByRole('link', { name: new RegExp(curso('B')) }).click();
+    await expect(page.getByRole('heading', { name: 'Programación avanzada', exact: true })).toBeVisible();
     await page.getByLabel('Período', { exact: true }).fill('3');
     await page.getByRole('button', { name: 'Guardar período' }).click();
     await expect(page.getByRole('heading', { name: 'Período 3', exact: true })).toBeVisible();
@@ -87,6 +88,21 @@ test('Mallas Curriculares persiste el plan, sus períodos y correlatividades', a
     await expect(page.getByRole('heading', { name: /actualizado/ })).toBeVisible();
     await confirmar(page, 'Eliminar malla');
     await expect(page.getByRole('alert').filter({ hasText: 'Quitá las materias' })).toBeVisible();
+
+    await page.getByRole('link', { name: 'Ver reporte' }).click();
+    await expect(page.getByRole('navigation', { name: 'Ir a un período' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /actualizado/ })).toBeVisible();
+    const periodo3 = page.getByRole('region', { name: 'Período 3' });
+    await expect(periodo3).toContainText('Programación avanzada');
+    await expect(periodo3).toContainText(`Requiere ${curso('A')}`);
+    await verificarAyuda(page, 'Consulta de malla');
+    const descargado = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Descargar PDF' }).click();
+    expect((await descargado).suggestedFilename()).toBe(`malla-${codigo}.pdf`);
+    const invalid = await page.request.get('/consulta/sin-id/pdf');
+    expect(invalid.status()).toBe(404);
+    await page.getByRole('link', { name: 'Editar malla' }).click();
+    await expect(page.getByRole('heading', { name: 'Incorporar materia' })).toBeVisible();
 
     await page.goto('/mallas');
     await page.getByRole('searchbox', { name: 'Buscar mallas' }).fill(codigo.toLowerCase());

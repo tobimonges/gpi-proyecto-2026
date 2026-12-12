@@ -45,6 +45,7 @@ export default async function DetalleMalla({ params, searchParams }: {
         <p>{malla.carrera}</p>
       </div>
       <div className="actions">
+        <Link className="plan-button plan-button-tonal" href={`/consulta/${id}`}>Ver reporte</Link>
         <Link className="plan-button plan-button-tonal" href={mostrarFicha ? ruta : `${ruta}?ficha=editar#ficha`}>
           {mostrarFicha ? 'Cerrar ficha' : 'Editar ficha'}
         </Link>

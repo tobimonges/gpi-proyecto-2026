@@ -1,6 +1,6 @@
 # Gestión de Mallas Curriculares · Grupo Alpha
 
-El menú principal da acceso a **Datos Base** y **Mallas Curriculares**. Los catálogos de Datos Base alimentan los planes de estudio. Ambos módulos guardan los cambios en PostgreSQL.
+El menú principal da acceso a **Datos Base**, **Mallas Curriculares** y **Consulta y Reportes**. Los catálogos alimentan los planes de estudio y el módulo de consulta lee los planes guardados en PostgreSQL.
 
 ## Ponerlo en funcionamiento en Windows
 
@@ -103,9 +103,13 @@ Después, seguir los pasos de instalación indicados arriba. El Gantt, los infor
 
 Antes de comenzar una tarea, actualizar el código y crear una rama. Al terminar, compartir el cambio para revisión. No compartir una carpeta ZIP con las dependencias instaladas.
 
-## Qué sigue
+## Consultar y exportar una malla
 
-El siguiente incremento incorpora **Consulta y Reportes**, con visualización de la malla terminada y exportación a PDF.
+1. Abrí **Consulta y Reportes** desde el menú. Buscá por carrera, modalidad, código o nombre del plan.
+2. Seleccioná el plan. El índice lleva a cada período y las materias muestran sus correlatividades registradas.
+3. Seleccioná **Descargar PDF** para obtener el plan completo. **Editar malla** abre el módulo de gestión.
+
+La tecla **F1** abre la ayuda del listado y del detalle. Para demostrar el recorrido con la malla publicada por la UAA, ejecutá `npm run db:seed:uaa` y buscá `UAA-SI-2026-P20`. La carga se puede repetir y conserva el plan existente. [Fuente y alcance de los datos](docs/datos-uaa.md).
 
 ## Archivos del primer incremento
 

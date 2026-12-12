@@ -57,9 +57,15 @@ try {
     await client.query(await readFile(path.join(root, 'db/002_demo.sql'), 'utf8'));
     await client.query('COMMIT');
     console.log('Ejemplo ficticio cargado: dos mallas y seis materias.');
+  } else if (command === 'seed-uaa') {
+    client.on('notice', aviso => console.log(aviso.message));
+    await client.query('BEGIN');
+    await client.query(await readFile(path.join(root, 'db/004_uaa_2026.sql'), 'utf8'));
+    await client.query('COMMIT');
+    console.log('Malla de demostración UAA-SI-2026-P20 disponible en la base configurada.');
   } else if (command === 'consultas') {
     console.table((await client.query(await readFile(path.join(root, 'db/003_consultas.sql'), 'utf8'))).rows);
-  } else throw new Error('Usá check, prepare, migrate, seed o consultas.');
+  } else throw new Error('Usá check, prepare, migrate, seed, seed-uaa o consultas.');
 } catch (error) {
   await client?.query('ROLLBACK').catch(() => {});
   console.error(error.code ? `Operación rechazada (${error.code}). Revisá la estructura o los datos.` : error.message);
