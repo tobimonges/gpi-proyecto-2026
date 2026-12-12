@@ -6,7 +6,9 @@ Gestión de Mallas Curriculares · Grupo Alpha · Universidad Autónoma de Asunc
 
 Iniciá PostgreSQL y abrí `Iniciar.cmd` en la carpeta del proyecto. Cuando la aplicación esté lista, entrá a `http://127.0.0.1:3000` en el navegador. Mantené abierta la ventana de inicio mientras usás el sistema.
 
-La **barra lateral** permite cambiar de módulo o abrir un catálogo desde cualquier pantalla. En pantallas chicas, presioná **Menú** para desplegarla. Cada pantalla ofrece **Ayuda F1** y el atajo **F1**.
+En la **barra lateral**, desplegá **Datos Base** o **Mallas Curriculares** para ver sus accesos. En pantallas chicas, abrí **Menú**. La ruta superior indica dónde estás y permite volver al nivel anterior.
+
+En **Apariencia**, elegí **Sistema**, **Claro** u **Oscuro**. Podés iniciar el recorrido guiado desde el menú principal o retomarlo con **Ayuda F1**.
 
 ## 1. Administrar los catálogos
 
@@ -24,7 +26,7 @@ Prepará la facultad y la modalidad, cargá la carrera y verificá que las mater
 Entrá en **Mallas Curriculares**. El buscador permite localizar planes por código, nombre, carrera o modalidad.
 
 1. Elegí **Nueva malla**. Completá el código del plan, el nombre, la carrera y la modalidad. **Crear malla** abre su ficha.
-2. En **Incorporar materia**, seleccioná una materia del catálogo y escribí un período entero mayor que cero. Elegí **Agregar materia**.
+2. En **Incorporar materia**, buscá por código o nombre. Seleccioná la materia, indicá un período entero mayor que cero y elegí **Agregar materia**.
 3. Abrí una materia para cambiarla de período. Guardá con **Guardar período**.
 4. En **Correlatividades**, marcá las materias que deben aprobarse antes y elegí **Guardar correlatividades**. Desmarcá y guardá para retirarlas. El sistema comprueba que los vínculos pertenezcan al plan y que formen una secuencia válida.
 
