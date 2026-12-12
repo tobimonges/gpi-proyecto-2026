@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useActionState, useState } from 'react';
 import { catalogos, rutaCatalogo, type Catalogo, type Registro } from '@/lib/catalogos';
 import { eliminarRegistro, guardarRegistro, type EstadoFormulario } from './actions';
+import { useRecorrido } from '../recorrido';
 
 const inicial: EstadoFormulario = { estado: 'inicial', mensaje: '' };
 
@@ -22,12 +23,19 @@ export function RegistroForm({ catalogo, registro, facultades }: {
 }) {
   const { singular } = catalogos[catalogo];
   const router = useRouter();
+  const { actualizar } = useRecorrido();
   const [codigo, setCodigo] = useState(registro?.codigo ?? '');
   const [nombre, setNombre] = useState(registro?.nombre ?? '');
   const [facultad, setFacultad] = useState(String(registro?.facultad_id ?? ''));
   const [estado, enviar, pendiente] = useActionState(async (prev: EstadoFormulario, form: FormData) => {
     const resultado = await guardarRegistro(catalogo, registro?.id ?? null, prev, form);
     if (resultado.estado === 'exito') {
+      const id = resultado.id;
+      if (catalogo === 'materias' && !registro && id) {
+        actualizar(anterior => anterior?.paso === 'alta'
+          ? { paso: 'materia-guardada', materia: { id, codigo: codigo.trim().toUpperCase() } }
+          : anterior);
+      }
       setCodigo(registro ? codigo.trim().toUpperCase() : '');
       setNombre(registro ? nombre.trim() : '');
       if (!registro) setFacultad('');

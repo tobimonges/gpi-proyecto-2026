@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { idRegistro } from '@/lib/catalogos';
 import { consultarPlan } from '@/lib/consulta';
 import { Ayuda } from '../../ayuda';
+import { PistaRecorrido } from '../../recorrido';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +29,7 @@ export default async function VistaPlan({ params }: { params: Promise<{ id: stri
         </Ayuda>
       </div>
     </header>
+    <PistaRecorrido lugar="consulta" malla={id} />
     <div className="report-layout">
       {periodos.length > 0 && <aside className="panel report-index">
         <h2>Períodos</h2>

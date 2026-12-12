@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Ayuda } from './ayuda';
+import { InvitacionRecorrido } from './recorrido';
 
 export default function Home() {
   return <main className="home">
@@ -18,6 +19,7 @@ export default function Home() {
         <div className="malla-columna"><i /><i /><i /></div>
       </div>
     </section>
+    <InvitacionRecorrido />
     <nav aria-label="Módulos del sistema" className="menu home-modules">
       <Link className="panel menu-link module-link" href="/datos-base">
         <span className="catalog-icon icon-module" aria-hidden="true"><i /><i /><i /><i /></span>

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { catalogos, esCatalogo, idRegistro, rutaCatalogo, type Catalogo, type Registro } from '@/lib/catalogos';
 import { buscarRegistros, listarRegistros, obtenerRegistro, registrosPorPagina } from '@/lib/db';
 import { Ayuda } from '../../ayuda';
+import { PistaRecorrido } from '../../recorrido';
 import { EliminarForm, RegistroForm } from '../formularios';
 
 export const dynamic = 'force-dynamic';
@@ -112,6 +113,7 @@ export default async function CatalogoPage({ params, searchParams }: {
             <h2 id="ficha-titulo">{registro ? `Editar ${singular}` : `Nueva ${singular}`}</h2>
           </div>
           {editar !== undefined && !registro && <p role="alert" className="message error">El registro solicitado ya no está disponible.</p>}
+          {catalogo === 'materias' && !registro && <PistaRecorrido lugar="alta" />}
           <RegistroForm key={registro?.id ?? 'alta'} catalogo={catalogo} registro={registro} facultades={facultades} />
         </section>
       </div>}

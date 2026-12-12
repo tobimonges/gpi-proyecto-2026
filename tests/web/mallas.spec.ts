@@ -39,7 +39,7 @@ test('Mallas Curriculares persiste el plan, sus períodos y correlatividades', a
     await page.getByRole('navigation', { name: 'Módulos del sistema' }).getByRole('link', { name: /Mallas Curriculares/ }).click();
     await expect(page.getByRole('heading', { name: 'Mallas Curriculares', exact: true })).toBeVisible();
     await verificarAyuda(page, 'Mallas Curriculares');
-    await page.getByRole('link', { name: 'Nueva malla' }).click();
+    await page.getByRole('main').getByRole('link', { name: 'Nueva malla' }).click();
     await expect(page.getByRole('heading', { name: 'Nueva malla', exact: true })).toBeVisible();
     await verificarAyuda(page, 'Nueva malla');
     await page.getByLabel('Código del plan').fill(codigo.toLowerCase());

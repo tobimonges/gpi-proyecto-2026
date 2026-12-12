@@ -5,7 +5,7 @@ import { catalogos, esCatalogo, idRegistro, rutaCatalogo } from '@/lib/catalogos
 import { database } from '@/lib/db';
 import { validarRegistro } from '@/lib/validacion';
 
-export type EstadoFormulario = { estado: 'inicial' | 'error' | 'exito'; mensaje: string };
+export type EstadoFormulario = { estado: 'inicial' | 'error' | 'exito'; mensaje: string; id?: number };
 
 function fallo(mensaje: string): EstadoFormulario {
   return { estado: 'error', mensaje };
@@ -24,18 +24,20 @@ export async function guardarRegistro(
   const facultadId = idRegistro(form.get('facultad_id'));
   if (catalogo === 'carreras' && facultadId === null) return fallo('Seleccioná una facultad.');
 
+  let idGuardado: number;
   try {
     let afectados;
     if (catalogo === 'carreras') {
       afectados = registroId === null
-        ? await database().query('INSERT INTO carrera(codigo,nombre,facultad_id) VALUES ($1,$2,$3)', [codigo, nombre, facultadId])
-        : await database().query('UPDATE carrera SET codigo=$1,nombre=$2,facultad_id=$3 WHERE id=$4', [codigo, nombre, facultadId, registroId]);
+        ? await database().query<{ id: number }>('INSERT INTO carrera(codigo,nombre,facultad_id) VALUES ($1,$2,$3) RETURNING id', [codigo, nombre, facultadId])
+        : await database().query<{ id: number }>('UPDATE carrera SET codigo=$1,nombre=$2,facultad_id=$3 WHERE id=$4 RETURNING id', [codigo, nombre, facultadId, registroId]);
     } else {
       afectados = registroId === null
-        ? await database().query(`INSERT INTO ${tabla}(codigo,nombre) VALUES ($1,$2)`, [codigo, nombre])
-        : await database().query(`UPDATE ${tabla} SET codigo=$1,nombre=$2 WHERE id=$3`, [codigo, nombre, registroId]);
+        ? await database().query<{ id: number }>(`INSERT INTO ${tabla}(codigo,nombre) VALUES ($1,$2) RETURNING id`, [codigo, nombre])
+        : await database().query<{ id: number }>(`UPDATE ${tabla} SET codigo=$1,nombre=$2 WHERE id=$3 RETURNING id`, [codigo, nombre, registroId]);
     }
-    if (!afectados.rowCount) return fallo('El registro ya no está disponible.');
+    if (!afectados.rows[0]) return fallo('El registro ya no está disponible.');
+    idGuardado = afectados.rows[0].id;
   } catch (error) {
     const code = (error as { code?: string }).code;
     if (code === '23505') return fallo(`Ya existe una ${singular} con ese código.`);
@@ -46,7 +48,7 @@ export async function guardarRegistro(
   revalidatePath(rutaCatalogo(catalogo));
   if (catalogo === 'facultades') revalidatePath(rutaCatalogo('carreras'));
   const entidad = singular[0].toUpperCase() + singular.slice(1);
-  return { estado: 'exito', mensaje: `${entidad} ${codigo} ${registroId === null ? 'guardada' : 'actualizada'} correctamente.` };
+  return { estado: 'exito', id: idGuardado, mensaje: `${entidad} ${codigo} ${registroId === null ? 'guardada' : 'actualizada'} correctamente.` };
 }
 
 export async function eliminarRegistro(

@@ -1,6 +1,6 @@
 # Gestión de Mallas Curriculares · Grupo Alpha
 
-La barra lateral da acceso a **Datos Base**, **Mallas Curriculares**, **Consulta y Reportes** y los cuatro catálogos. En pantallas chicas se abre con **Menú**. Los catálogos alimentan los planes de estudio y el módulo de consulta lee los planes guardados en PostgreSQL.
+La barra lateral agrupa los catálogos en **Datos Base** y las acciones **Ver mallas** y **Nueva malla** en **Mallas Curriculares**. **Consulta y Reportes** tiene acceso directo. En pantallas chicas la barra se abre con **Menú**. Los catálogos alimentan los planes de estudio y el módulo de consulta lee los planes guardados en PostgreSQL.
 
 ## Ponerlo en funcionamiento en Windows
 
@@ -29,6 +29,12 @@ La web reutiliza un único pool de hasta **tres conexiones**, abiertas según se
 
 Creá la base `GPI` en el PostgreSQL de ese equipo y configurá `.env`. El arranque aplica la estructura si aún no existen las tablas del proyecto. Si encuentra una instalación parcial, se detiene e indica qué tablas faltan para que puedan revisar la configuración. Los datos de demostración se cargan por separado con `npm run db:seed` y están identificados con códigos DEMO.
 
+## Apariencia y recorrido inicial
+
+En **Apariencia** elegí **Sistema**, **Claro** u **Oscuro**. La preferencia queda guardada en el navegador.
+
+El recorrido de inicio acompaña el alta de una materia, la creación de una malla, su asignación por período, las correlatividades y la consulta del reporte. Usá **Ayuda F1** para empezarlo o retomarlo. El recorrido trabaja con los datos que guardes desde los formularios.
+
 ## Usar Datos Base
 
 1. Abrí el catálogo desde la barra lateral o desde **Datos Base**. El listado está paginado y el buscador recorre todos los registros.
@@ -42,7 +48,7 @@ Presioná **F1** con la página enfocada o usá **Ayuda F1** para abrir el manua
 ## Usar Mallas Curriculares
 
 1. Entrá en **Mallas Curriculares** desde el menú. Buscá por código, nombre, carrera o modalidad, o usá **Nueva malla** para crear un plan.
-2. Abrí la malla y agregá materias del catálogo indicando su período.
+2. Abrí la malla y buscá por código o nombre en **Buscar materia**. Elegí la materia encontrada, indicá el período y guardá la asignación.
 3. Seleccioná una materia para moverla de período o marcar sus prerrequisitos. Todas las correlatividades seleccionadas son obligatorias.
 4. Usá **Editar ficha** para cambiar los datos del plan. Para eliminarlo, quitá primero sus materias. Si una materia participa en correlatividades, retiralas antes de quitarla.
 

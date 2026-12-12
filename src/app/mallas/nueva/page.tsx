@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listarRegistros } from '@/lib/db';
 import { Ayuda } from '../../ayuda';
+import { PistaRecorrido } from '../../recorrido';
 import { FichaMalla } from '../formularios';
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,10 @@ export default async function NuevaMalla() {
     </header>
     <section className="panel new-plan-panel" aria-labelledby="datos-plan">
       <div className="section-heading"><h2 id="datos-plan">Datos del plan</h2></div>
-      {carreras.length && modalidades.length ? <FichaMalla carreras={carreras} modalidades={modalidades} /> :
+      {carreras.length && modalidades.length ? <>
+        <PistaRecorrido lugar="crear" />
+        <FichaMalla carreras={carreras} modalidades={modalidades} />
+      </> :
         <p className="empty">Para crear una malla necesitás cargar al menos una <Link href="/datos-base/carreras">carrera</Link> y una <Link href="/datos-base/modalidades">modalidad</Link>.</p>}
     </section>
   </main>;

@@ -4,6 +4,7 @@ import { idRegistro } from '@/lib/catalogos';
 import { listarRegistros } from '@/lib/db';
 import { listarMateriasDeMalla, obtenerMalla, type MateriaDeMalla } from '@/lib/mallas';
 import { Ayuda } from '../../ayuda';
+import { PistaRecorrido } from '../../recorrido';
 import { AgregarMateria, BorrarMalla, EditarMateria, FichaMalla } from '../formularios';
 
 export const dynamic = 'force-dynamic';
@@ -89,7 +90,8 @@ export default async function DetalleMalla({ params, searchParams }: {
             </ul>
           </section>)}
       </section>
-      <aside id="editor-materia" className="panel form-panel plan-editor">
+      <aside id="editor-materia" className="panel form-panel plan-editor" key={seleccion?.id ?? 'incorporar'}>
+        <PistaRecorrido lugar="editor" malla={id} asignacion={seleccion?.id} />
         {seleccion ? <>
           <div className="plan-editor-heading">
             <div><span className="codigo">{seleccion.codigo}</span><h2>{seleccion.nombre}</h2></div>

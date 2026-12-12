@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { AccesoRecorrido } from './recorrido';
 
 export function Ayuda({ titulo, children }: { titulo: string; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -22,7 +23,10 @@ export function Ayuda({ titulo, children }: { titulo: string; children: ReactNod
     <dialog ref={dialog} aria-labelledby="titulo-ayuda">
       <h2 id="titulo-ayuda">{titulo}</h2>
       {children}
-      <form method="dialog"><button>Cerrar ayuda</button></form>
+      <div className="recorrido-acciones">
+        <AccesoRecorrido cerrar={() => dialog.current?.close()} />
+        <form method="dialog"><button>Cerrar ayuda</button></form>
+      </div>
     </dialog>
   </>;
 }

@@ -49,8 +49,8 @@ export async function guardarMalla(id: number | null, _prev: EstadoFormulario, f
     });
   }
   actualizar(guardada);
-  if (id === null) redirect(`${ruta}/${guardada}`);
-  return { estado: 'exito', mensaje: 'Cambios de la malla guardados.' };
+  if (id === null && form.get('recorrido') !== 'si') redirect(`${ruta}/${guardada}`);
+  return { estado: 'exito', id: guardada, mensaje: id === null ? 'Malla creada.' : 'Cambios de la malla guardados.' };
 }
 
 export async function eliminarMalla(id: number, _prev: EstadoFormulario, _form: FormData): Promise<EstadoFormulario> {
@@ -75,11 +75,13 @@ export async function guardarMateriaDeMalla(
   const materia = idRegistro(form.get('materia_id'));
   if (asignacion === null && materia === null) return fallo('Seleccioná una materia del catálogo.');
 
+  let asignacionGuardada: number;
   try {
     const resultado = asignacion === null
-      ? await database().query('INSERT INTO malla_materia(malla_id, materia_id, periodo) VALUES ($1, $2, $3)', [malla, materia, periodo])
-      : await database().query('UPDATE malla_materia SET periodo=$3 WHERE malla_id=$1 AND id=$2', [malla, asignacion, periodo]);
-    if (!resultado.rowCount) return fallo('La materia ya no está en esta malla.');
+      ? await database().query<{ id: number }>('INSERT INTO malla_materia(malla_id, materia_id, periodo) VALUES ($1, $2, $3) RETURNING id', [malla, materia, periodo])
+      : await database().query<{ id: number }>('UPDATE malla_materia SET periodo=$3 WHERE malla_id=$1 AND id=$2 RETURNING id', [malla, asignacion, periodo]);
+    if (!resultado.rows[0]) return fallo('La materia ya no está en esta malla.');
+    asignacionGuardada = resultado.rows[0].id;
   } catch (error) {
     return mensajeSql(error, {
       '23505': 'Esta materia ya pertenece a la malla. Podés moverla desde su período actual.',
@@ -87,7 +89,7 @@ export async function guardarMateriaDeMalla(
     });
   }
   actualizar(malla);
-  return { estado: 'exito', mensaje: asignacion === null ? 'Materia incorporada a la malla.' : 'Período actualizado.' };
+  return { estado: 'exito', id: asignacionGuardada, mensaje: asignacion === null ? 'Materia incorporada a la malla.' : 'Período actualizado.' };
 }
 
 export async function quitarMateriaDeMalla(
