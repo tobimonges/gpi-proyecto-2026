@@ -111,6 +111,11 @@ Antes de comenzar una tarea, actualizar el código y crear una rama. Al terminar
 
 La tecla **F1** abre la ayuda del listado y del detalle. Para demostrar el recorrido con la malla publicada por la UAA, ejecutá `npm run db:seed:uaa` y buscá `UAA-SI-2026-P20`. La carga se puede repetir y conserva el plan existente. [Fuente y alcance de los datos](docs/datos-uaa.md).
 
+## Documentación de la entrega final
+
+- [Manual de usuario](docs/manual-usuario.md)
+- [Documentación técnica](docs/documentacion-tecnica.md)
+
 ## Archivos del primer incremento
 
 Carguen en e-campus el video de **Datos Base** y el informe PDF de actividades, inconvenientes y ajustes, y seguimiento de riesgos. Adjunten el Gantt actualizado en **PNG exportado desde GanttProject** y **GAN**, más el **JPG** de la reunión. La fecha límite indicada en el lineamiento es el **30/11/2026 a las 23:59**.
