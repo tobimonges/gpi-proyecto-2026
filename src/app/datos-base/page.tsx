@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { catalogos, rutaCatalogo, type Catalogo } from '@/lib/catalogos';
 import { Ayuda } from '../ayuda';
+import { RutaActual } from '../ruta-actual';
 
 const descripcion: Record<Catalogo, string> = {
   facultades: 'Unidades académicas a las que pertenecen las carreras.',
@@ -11,7 +12,7 @@ const descripcion: Record<Catalogo, string> = {
 
 export default function DatosBase() {
   return <main>
-    <nav className="breadcrumbs" aria-label="Ubicación"><Link href="/">Menú principal</Link></nav>
+    <RutaActual actual="Datos Base" />
     <div className="page-heading catalog-heading">
       <h1>Datos Base</h1>
       <Ayuda titulo="Manual de usuario · Datos Base">

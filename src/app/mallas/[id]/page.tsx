@@ -4,6 +4,7 @@ import { idRegistro } from '@/lib/catalogos';
 import { listarRegistros } from '@/lib/db';
 import { listarMateriasDeMalla, obtenerMalla, type MateriaDeMalla } from '@/lib/mallas';
 import { Ayuda } from '../../ayuda';
+import { RutaActual } from '../../ruta-actual';
 import { PistaRecorrido } from '../../recorrido';
 import { AgregarMateria, BorrarMalla, EditarMateria, FichaMalla } from '../formularios';
 
@@ -38,7 +39,7 @@ export default async function DetalleMalla({ params, searchParams }: {
   }
 
   return <main className="plans">
-    <nav className="breadcrumbs" aria-label="Ubicación"><Link href="/mallas">← Mallas Curriculares</Link></nav>
+    <RutaActual seccion="mallas" actual={malla.codigo_plan} />
     <header className="plan-banner">
       <div>
         <p className="plan-identity"><span className="codigo">{malla.codigo_plan}</span><span>{malla.modalidad}</span></p>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listarMallas } from '@/lib/mallas';
 import { Ayuda } from '../ayuda';
+import { RutaActual } from '../ruta-actual';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,7 +11,7 @@ export default async function Consulta({ searchParams }: { searchParams: Promise
   const mallas = await listarMallas(q);
 
   return <main className="plans">
-    <nav className="breadcrumbs" aria-label="Ubicación"><Link href="/">Menú principal</Link></nav>
+    <RutaActual actual="Consulta y Reportes" />
     <header className="plans-header">
       <div><h1>Consulta y Reportes</h1><p>Elegí un plan para consultar sus períodos y descargar la malla.</p></div>
       <Ayuda titulo="Manual de usuario · Consulta y Reportes">

@@ -23,6 +23,11 @@ test('despliega los grupos, conserva accesos directos y señala la página activ
   if (await datos.getAttribute('aria-expanded') === 'false') await datos.click();
   await menu.getByRole('link', { name: 'Facultades', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Catálogo de facultades' })).toBeVisible();
+  const ruta = page.getByRole('navigation', { name: 'Ubicación' });
+  await expect(ruta.locator('[aria-current="page"]')).toHaveText('Facultades');
+  await ruta.getByRole('link', { name: 'Datos Base', exact: true }).click();
+  await expect(ruta.locator('[aria-current="page"]')).toHaveText('Datos Base');
+  await expect(menu.getByRole('link', { name: 'Ver catálogos' })).toHaveAttribute('aria-current', 'page');
 });
 
 test('abre y cierra el menú en una pantalla pequeña', async ({ page }) => {

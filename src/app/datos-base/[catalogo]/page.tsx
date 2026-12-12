@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { catalogos, esCatalogo, idRegistro, rutaCatalogo, type Catalogo, type Registro } from '@/lib/catalogos';
 import { buscarRegistros, listarRegistros, obtenerRegistro, registrosPorPagina } from '@/lib/db';
 import { Ayuda } from '../../ayuda';
+import { RutaActual } from '../../ruta-actual';
 import { PistaRecorrido } from '../../recorrido';
 import { EliminarForm, RegistroForm } from '../formularios';
 
@@ -45,9 +46,7 @@ export default async function CatalogoPage({ params, searchParams }: {
   }
 
   return <main className="catalog-page">
-    <nav className="breadcrumbs" aria-label="Ubicación">
-      <Link href="/">Menú principal</Link><span aria-hidden="true">/</span><Link href="/datos-base">Datos Base</Link>
-    </nav>
+    <RutaActual seccion="datos" actual={titulo} />
     <div className="page-heading catalog-heading">
       <h1>Catálogo de {titulo.toLowerCase()}</h1>
       <Ayuda titulo={`Manual de usuario · ${titulo}`}>

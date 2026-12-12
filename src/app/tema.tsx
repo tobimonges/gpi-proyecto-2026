@@ -40,10 +40,13 @@ export function useTema() {
 export function SelectorTema({ tema, cambiar }: ReturnType<typeof useTema>) {
   return <label className="selector-tema">
     <span>Apariencia</span>
-    <select disabled={tema === null} value={tema ?? 'sistema'} onChange={event => cambiar(event.target.value as Tema)}>
-      <option value="sistema">Sistema</option>
-      <option value="claro">Claro</option>
-      <option value="oscuro">Oscuro</option>
-    </select>
+    <span className="selector-tema-campo">
+      <select disabled={tema === null} value={tema ?? 'sistema'} onChange={event => cambiar(event.target.value as Tema)}>
+        <option value="sistema">Sistema</option>
+        <option value="claro">Claro</option>
+        <option value="oscuro">Oscuro</option>
+      </select>
+      <span className="selector-tema-flecha" aria-hidden="true" />
+    </span>
   </label>;
 }

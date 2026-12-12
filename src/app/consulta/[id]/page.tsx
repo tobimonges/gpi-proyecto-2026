@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { idRegistro } from '@/lib/catalogos';
 import { consultarPlan } from '@/lib/consulta';
 import { Ayuda } from '../../ayuda';
+import { RutaActual } from '../../ruta-actual';
 import { PistaRecorrido } from '../../recorrido';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +16,7 @@ export default async function VistaPlan({ params }: { params: Promise<{ id: stri
   const { malla, periodos, total } = plan;
 
   return <main className="plans report-plan">
-    <nav className="breadcrumbs" aria-label="Ubicación"><Link href="/consulta">← Consulta y Reportes</Link></nav>
+    <RutaActual seccion="consulta" actual={malla.codigo_plan} />
     <header className="plan-banner">
       <div>
         <p className="plan-identity"><span className="codigo">{malla.codigo_plan}</span><span>{malla.modalidad}</span></p>

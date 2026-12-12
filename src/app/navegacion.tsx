@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { catalogos, rutaCatalogo, type Catalogo } from '@/lib/catalogos';
 import { SelectorTema, useTema } from './tema';
 
-type Destino = { ruta: string; nombre: string; icono?: string };
+type Destino = { ruta: string; nombre: string; icono: string };
 
 function Icono({ nombre }: { nombre: string }) {
   return <span className={`catalog-icon icon-${nombre}`} aria-hidden="true"><i /><i /><i /><i /></span>;
@@ -51,7 +51,7 @@ function Enlaces({ cerrar }: { cerrar?: () => void }) {
     return <li key={ruta}>
       <Link href={ruta} onNavigate={cerrar} aria-current={actual ? 'page' : undefined}
         data-seccion={seccion && !actual ? 'activa' : undefined}>
-        {icono && <Icono nombre={icono} />}
+        <Icono nombre={icono} />
         <span>{nombre}</span>
       </Link>
     </li>;
@@ -60,14 +60,14 @@ function Enlaces({ cerrar }: { cerrar?: () => void }) {
     <ul>
       {enlace({ ruta: '/', nombre: 'Menú principal', icono: 'inicio' })}
       <Seccion nombre="Datos Base" icono="module" activa={datosActivos} abrir={datosActivos || pagina === '/'}>
-        {enlace({ ruta: '/datos-base', nombre: 'Ver catálogos' })}
+        {enlace({ ruta: '/datos-base', nombre: 'Ver catálogos', icono: 'listado' })}
         {(Object.keys(catalogos) as Catalogo[]).map(catalogo =>
           enlace({ ruta: rutaCatalogo(catalogo), nombre: catalogos[catalogo].titulo, icono: catalogo })
         )}
       </Seccion>
       <Seccion nombre="Mallas Curriculares" icono="mallas" activa={mallasActivas} abrir={mallasActivas}>
-        {enlace({ ruta: '/mallas', nombre: 'Ver mallas' }, mallasActivas && pagina !== '/mallas/nueva')}
-        {enlace({ ruta: '/mallas/nueva', nombre: 'Nueva malla' })}
+        {enlace({ ruta: '/mallas', nombre: 'Ver mallas', icono: 'mallas' }, mallasActivas && pagina !== '/mallas/nueva')}
+        {enlace({ ruta: '/mallas/nueva', nombre: 'Nueva malla', icono: 'nueva' })}
       </Seccion>
       {enlace({ ruta: '/consulta', nombre: 'Consulta y Reportes', icono: 'reportes' }, pagina.startsWith('/consulta/'))}
     </ul>

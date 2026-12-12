@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listarMallas } from '@/lib/mallas';
 import { Ayuda } from '../ayuda';
+import { RutaActual } from '../ruta-actual';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +13,7 @@ export default async function Mallas({ searchParams }: {
   const registros = await listarMallas(q);
 
   return <main className="plans">
-    <nav className="breadcrumbs" aria-label="Ubicación"><Link href="/">Menú principal</Link></nav>
+    <RutaActual actual="Mallas Curriculares" />
     <header className="plans-header">
       <div>
         <h1>Mallas Curriculares</h1>

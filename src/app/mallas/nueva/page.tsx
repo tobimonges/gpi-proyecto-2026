@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { listarRegistros } from '@/lib/db';
 import { Ayuda } from '../../ayuda';
+import { RutaActual } from '../../ruta-actual';
 import { PistaRecorrido } from '../../recorrido';
 import { FichaMalla } from '../formularios';
 
@@ -9,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export default async function NuevaMalla() {
   const [carreras, modalidades] = await Promise.all([listarRegistros('carreras'), listarRegistros('modalidades')]);
   return <main className="plans">
-    <nav className="breadcrumbs" aria-label="Ubicación"><Link href="/mallas">← Mallas Curriculares</Link></nav>
+    <RutaActual seccion="mallas" actual="Nueva malla" />
     <header className="plans-header">
       <div><h1>Nueva malla</h1><p>Identificá el plan antes de incorporar sus materias.</p></div>
       <Ayuda titulo="Manual de usuario · Nueva malla">
