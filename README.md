@@ -1,6 +1,6 @@
 # Gestión de Mallas Curriculares · Grupo Alpha
 
-El menú principal da acceso a **Datos Base**, **Mallas Curriculares** y **Consulta y Reportes**. Los catálogos alimentan los planes de estudio y el módulo de consulta lee los planes guardados en PostgreSQL.
+La barra lateral da acceso a **Datos Base**, **Mallas Curriculares**, **Consulta y Reportes** y los cuatro catálogos. En pantallas chicas se abre con **Menú**. Los catálogos alimentan los planes de estudio y el módulo de consulta lee los planes guardados en PostgreSQL.
 
 ## Ponerlo en funcionamiento en Windows
 
@@ -31,7 +31,7 @@ Creá la base `GPI` en el PostgreSQL de ese equipo y configurá `.env`. El arran
 
 ## Usar Datos Base
 
-1. Entrá en **Datos Base** desde el menú principal y elegí un catálogo.
+1. Abrí el catálogo desde la barra lateral o desde **Datos Base**. El listado está paginado y el buscador recorre todos los registros.
 2. Para el **alta**, ingresá código y nombre. En **Carreras**, seleccioná una facultad existente.
 3. Para la **consulta**, buscá por código o nombre. **Limpiar** restablece el listado.
 4. Para la **modificación**, seleccioná **Editar** en la fila y guardá los cambios.
@@ -55,6 +55,8 @@ La ayuda por **F1** está disponible en el listado, el alta y el detalle del pla
 | `db/001_schema.sql` | Siete tablas del dominio, relaciones y protección contra ciclos |
 | `db/002_demo.sql` | Dos mallas y seis materias **ficticias** |
 | `db/003_consultas.sql` | Materias por período, con sus prerrequisitos |
+| `db/004_uaa_2026.sql` | Malla de Sistemas Informáticos usada en la demostración |
+| `db/005_uaa_presenciales.json` | 21 mallas publicadas por la UAA, con sus fuentes y referencias pendientes |
 | `docs/modelo.md` | Diagrama, significado de los datos y reglas a validar |
 
 Los scripts se ejecutan desde los comandos `db:*`; no hace falta copiarlos manualmente en pgAdmin. Las siete tablas son `facultad`, `modalidad`, `carrera`, `materia`, `malla`, `malla_materia` y `correlatividad`. `__migraciones` es una tabla técnica adicional, no un módulo funcional.
@@ -109,7 +111,7 @@ Antes de comenzar una tarea, actualizar el código y crear una rama. Al terminar
 2. Seleccioná el plan. El índice lleva a cada período y las materias muestran sus correlatividades registradas.
 3. Seleccioná **Descargar PDF** para obtener el plan completo. **Editar malla** abre el módulo de gestión.
 
-La tecla **F1** abre la ayuda del listado y del detalle. Para demostrar el recorrido con la malla publicada por la UAA, ejecutá `npm run db:seed:uaa` y buscá `UAA-SI-2026-P20`. La carga se puede repetir y conserva el plan existente. [Fuente y alcance de los datos](docs/datos-uaa.md).
+La tecla **F1** abre la ayuda del listado y del detalle. Con el esquema preparado, ejecutá `npm run db:seed:uaa:presenciales` para cargar las 21 mallas de la UAA. Buscá `UAA-SI-2026-P20` para seguir la demostración. Si necesitás solo esa malla, ejecutá `npm run db:seed:uaa`. Ambas cargas conservan los planes que ya existan. [Fuente y alcance de los datos](docs/datos-uaa.md).
 
 ## Documentación de la entrega final
 

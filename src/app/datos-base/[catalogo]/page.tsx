@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { catalogos, esCatalogo, idRegistro, rutaCatalogo, type Catalogo, type Registro } from '@/lib/catalogos';
-import { listarRegistros, obtenerRegistro } from '@/lib/db';
+import { buscarRegistros, listarRegistros, obtenerRegistro, registrosPorPagina } from '@/lib/db';
 import { Ayuda } from '../../ayuda';
 import { EliminarForm, RegistroForm } from '../formularios';
 
@@ -9,30 +9,39 @@ export const dynamic = 'force-dynamic';
 
 export default async function CatalogoPage({ params, searchParams }: {
   params: Promise<{ catalogo: string }>;
-  searchParams: Promise<{ q?: string | string[]; editar?: string | string[] }>;
+  searchParams: Promise<{ q?: string | string[]; editar?: string | string[]; pagina?: string | string[] }>;
 }) {
   const { catalogo } = await params;
   if (!esCatalogo(catalogo)) notFound();
-  const { q, editar } = await searchParams;
+  const { q, editar, pagina: paginaSolicitada } = await searchParams;
+  const solicitada = idRegistro(paginaSolicitada) ?? 1;
   const filtro = typeof q === 'string' ? q.trim().replaceAll('\0', '').slice(0, 150) : '';
   const editarId = idRegistro(editar);
   const ruta = rutaCatalogo(catalogo);
   const { singular, titulo } = catalogos[catalogo];
   const esCarrera = catalogo === 'carreras';
-  let registros: Registro[] = [];
+  let listado = { registros: [] as Registro[], total: 0, pagina: 1 };
   let facultades: Registro[] = [];
   let registro: Registro | undefined;
   let error = false;
   try {
-    [registros, facultades, registro] = await Promise.all([
-      listarRegistros(catalogo, filtro),
+    [listado, facultades, registro] = await Promise.all([
+      buscarRegistros(catalogo, filtro, solicitada),
       esCarrera ? listarRegistros('facultades') : [],
       editarId ? obtenerRegistro(catalogo, editarId) : undefined,
     ]);
   } catch {
     error = true;
   }
-  const queryEditar = (id: number) => new URLSearchParams({ ...(filtro ? { q: filtro } : {}), editar: String(id) }).toString();
+  const { registros, total, pagina } = listado;
+  const paginas = Math.ceil(total / registrosPorPagina);
+  function enlace(paginaDestino: number, id?: number) {
+    const query = new URLSearchParams({ ...(filtro ? { q: filtro } : {}) });
+    if (paginaDestino > 1) query.set('pagina', String(paginaDestino));
+    if (id) query.set('editar', String(id));
+    const parametros = query.toString();
+    return `${ruta}${parametros ? `?${parametros}` : ''}${id ? '#ficha' : ''}`;
+  }
 
   return <main className="catalog-page">
     <nav className="breadcrumbs" aria-label="Ubicación">
@@ -61,7 +70,7 @@ export default async function CatalogoPage({ params, searchParams }: {
         <section className="panel records-panel" aria-labelledby="listado-titulo">
           <div className="section-heading records-heading">
             <h2 id="listado-titulo">{titulo} registradas</h2>
-            <span className="count">{registros.length} {registros.length === 1 ? 'registro' : 'registros'}</span>
+            <span className="count">{total} {total === 1 ? 'registro' : 'registros'}</span>
             {!registro && <a className="new-record-link" href="#ficha">Nueva {singular}</a>}
           </div>
           <form action={ruta} className="search">
@@ -83,11 +92,18 @@ export default async function CatalogoPage({ params, searchParams }: {
                 <td><span className="codigo">{item.codigo}</span></td><td className="registro-nombre">{item.nombre}</td>
                 {esCarrera && <td>{item.facultad}</td>}
                 <td><div className="row-actions">
-                  <Link className="edit-action" href={`${ruta}?${queryEditar(item.id)}#ficha`} aria-label={`Editar ${item.codigo}`}>Editar</Link>
+                  <Link className="edit-action" href={enlace(pagina, item.id)} aria-label={`Editar ${item.codigo}`}>Editar</Link>
                   <EliminarForm catalogo={catalogo} registro={item} />
                 </div></td>
               </tr>)}</tbody>
             </table></div>}
+          {paginas > 1 && <nav className="catalog-pages" aria-label="Páginas del catálogo">
+            <span>Página {pagina} de {paginas}</span>
+            <div>
+              {pagina > 1 && <Link className="secondary" href={enlace(pagina - 1)}>Anterior</Link>}
+              {pagina < paginas && <Link className="secondary" href={enlace(pagina + 1)}>Siguiente</Link>}
+            </div>
+          </nav>}
           {registros.some(item => item.codigo.startsWith('DEMO-')) &&
             <p className="records-note">Los códigos que comienzan con DEMO identifican datos ficticios.</p>}
         </section>

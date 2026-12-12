@@ -14,6 +14,7 @@
     "db:migrate": "node scripts/database.mjs migrate",
     "db:seed": "node scripts/database.mjs seed",
     "db:seed:uaa": "node scripts/database.mjs seed-uaa",
+    "db:seed:uaa:presenciales": "node scripts/cargar-uaa-presenciales.mjs",
     "db:consultas": "node scripts/database.mjs consultas",
     "db:setup": "npm run db:migrate && npm run db:seed",
     "test": "tsx --test tests/validacion.test.ts",

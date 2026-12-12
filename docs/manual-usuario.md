@@ -6,14 +6,14 @@ Gestión de Mallas Curriculares · Grupo Alpha · Universidad Autónoma de Asunc
 
 Iniciá PostgreSQL y abrí `Iniciar.cmd` en la carpeta del proyecto. Cuando la aplicación esté lista, entrá a `http://127.0.0.1:3000` en el navegador. Mantené abierta la ventana de inicio mientras usás el sistema.
 
-En el **Menú principal** aparecen **Datos Base**, **Mallas Curriculares** y **Consulta y Reportes**. En cada pantalla podés presionar **F1** o seleccionar **Ayuda F1** para ver las instrucciones correspondientes.
+La **barra lateral** permite cambiar de módulo o abrir un catálogo desde cualquier pantalla. En pantallas chicas, presioná **Menú** para desplegarla. Cada pantalla ofrece **Ayuda F1** y el atajo **F1**.
 
 ## 1. Administrar los catálogos
 
-Entrá en **Datos Base** y elegí **Facultades**, **Modalidades**, **Carreras** o **Materias**.
+Abrí **Facultades**, **Modalidades**, **Carreras** o **Materias** desde la barra lateral o desde **Datos Base**.
 
 1. Para registrar un elemento, completá el código y el nombre. Al registrar una carrera, seleccioná su facultad. Guardá el registro.
-2. Para consultarlo, usá **Buscar** con su código o nombre. **Limpiar** vuelve a mostrar el catálogo completo.
+2. Para consultarlo, usá **Buscar** con su código o nombre. **Limpiar** vuelve al listado general. Usá **Anterior** y **Siguiente** para recorrer las páginas.
 3. En la fila del elemento, seleccioná **Editar**, cambiá los campos y guardá.
 4. Para darlo de baja, seleccioná **Eliminar** y confirmá. Si otro registro lo usa, el sistema indica la dependencia y conserva los datos.
 
@@ -32,7 +32,7 @@ Para retirar una materia vinculada, quitá primero las correlatividades en las q
 
 ## 3. Consultar y descargar el plan
 
-Desde **Consulta y Reportes**, buscá y abrí el plan. También podés entrar con **Ver reporte** desde una malla. El índice **Períodos** lleva a cada grupo de materias. Debajo de una materia aparecen los códigos de sus correlatividades registradas.
+Desde **Consulta y Reportes**, buscá y abrí el plan por nombre, carrera, modalidad o código. Podés escribir el nombre sin tildes. También podés entrar con **Ver reporte** desde una malla. El índice **Períodos** lleva a cada grupo de materias. Debajo de una materia aparecen los códigos de sus correlatividades registradas.
 
 Seleccioná **Descargar PDF** para obtener el plan completo, con sus períodos y páginas numeradas. **Editar malla** vuelve a la ficha de gestión. Si modificás el plan, descargá nuevamente el archivo para obtener la versión actual.
 

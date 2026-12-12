@@ -32,10 +32,12 @@ El arranque usa la instancia configurada. Mantené `.env` en el equipo que ejecu
 
 ## Datos UAA y validación
 
-Ejecutá `npm run db:seed:uaa` sobre el esquema preparado para cargar **UAA-SI-2026-P20**. La carga es transaccional y conserva el plan si ya existe. La malla de demostración contiene **49 materias, 11 períodos y 26 vínculos internos**. La documentación de origen registra cinco referencias sin período dentro de la malla publicada. [Fuente académica de la UAA](https://api.uaa.edu.py/cdn/files/f2ff97d7c1e621bcf2ea46700375.pdf)
+Sobre el esquema preparado, ejecutá `npm run db:seed:uaa:presenciales`. La carga transaccional incorpora **21 mallas de 18 carreras**, con **669 materias de catálogo, 1.049 asignaciones por período y 600 correlatividades**. Los planes existentes se conservan. La distribución por período y los enlaces a cada PDF están en `db/005_uaa_presenciales.json`. [Oferta presencial de la UAA](https://www.uaa.edu.py/carreras/presenciales)
+
+Para cargar solo la malla de demostración **UAA-SI-2026-P20**, usá `npm run db:seed:uaa`. Tiene **49 materias, 11 períodos y 26 correlatividades internas**.
 
 - `npm run typecheck` y `npm test` comprueban tipos y validación de entradas.
 - `npm run test:db` usa una base temporal para verificar restricciones, idempotencia de la carga de prueba y concurrencia.
 - `npm run test:web` verifica el flujo funcional en el navegador con registros temporales. `PLAYWRIGHT_PRODUCTION=1` activa el arranque de producción para la prueba.
 
-La versión funcional de referencia está etiquetada **entrega-3**. [Repositorio del Grupo Alpha](https://github.com/tobimonges/gpi-proyecto-2026)
+La versión para la entrega final está identificada en el historial por el commit **Mejora navegación y carga mallas presenciales para la entrega final**. [Repositorio del Grupo Alpha](https://github.com/tobimonges/gpi-proyecto-2026)

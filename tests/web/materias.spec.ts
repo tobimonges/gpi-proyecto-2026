@@ -32,7 +32,7 @@ test('menú, ayuda y gestión completa de Datos Base', async ({ page }) => {
     await page.getByRole('button', { name: 'Ayuda F1' }).click();
     await expect(page.getByRole('dialog', { name: /Menú principal/ })).toBeVisible();
     await page.getByRole('button', { name: 'Cerrar ayuda' }).click();
-    await page.getByRole('link', { name: /Datos Base/ }).click();
+    await page.getByRole('navigation', { name: 'Módulos del sistema' }).getByRole('link', { name: /Datos Base/ }).click();
     await expect(page.getByRole('heading', { name: 'Datos Base', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Ayuda F1' })).toBeEnabled();
     await page.getByRole('button', { name: 'Ayuda F1' }).focus();
@@ -44,7 +44,7 @@ test('menú, ayuda y gestión completa de Datos Base', async ({ page }) => {
       const codigo = `${prefijo}-${index + 1}`;
       const nombre = `Registro de prueba O'Brien ${index + 1}`;
       const form = page.locator('.catalog-form');
-      await page.getByRole('link', { name: catalogo.titulo, exact: true }).click();
+      await page.getByRole('main').getByRole('link', { name: catalogo.titulo, exact: true }).click();
       await expect(page.getByRole('heading', { name: `Catálogo de ${catalogo.titulo.toLowerCase()}` })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Ayuda F1' })).toBeEnabled();
       await page.getByRole('button', { name: 'Ayuda F1' }).focus();
@@ -93,7 +93,7 @@ test('menú, ayuda y gestión completa de Datos Base', async ({ page }) => {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
         await page.screenshot({ path: 'test-results/materias-movil.png', fullPage: true });
       }
-      await page.getByRole('link', { name: 'Datos Base', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Ubicación' }).getByRole('link', { name: 'Datos Base', exact: true }).click();
     }
 
     await page.goto('/datos-base/facultades');

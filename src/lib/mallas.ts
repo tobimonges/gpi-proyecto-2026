@@ -36,8 +36,11 @@ const mallas = `
 
 export async function listarMallas(busqueda: string) {
   return (await database().query<Malla>(`${mallas}
-    WHERE strpos(lower(concat_ws(' ', m.codigo_plan, m.nombre, c.nombre, d.nombre)), lower($1)) > 0
-    ORDER BY c.nombre, m.codigo_plan, d.nombre, m.id`, [busqueda])).rows;
+    WHERE strpos(
+      translate(lower(concat_ws(' ', m.codigo_plan, m.nombre, c.nombre, d.nombre)), 'áéíóúü', 'aeiouu'),
+      translate(lower($1), 'áéíóúü', 'aeiouu')
+    ) > 0
+    ORDER BY c.nombre, m.codigo_plan, d.nombre, m.id`, [busqueda.replaceAll('\0', '')])).rows;
 }
 
 export async function obtenerMalla(id: number) {

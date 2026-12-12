@@ -34,6 +34,29 @@ export async function listarRegistros(catalogo: Catalogo, busqueda = '') {
   return (await database().query<Registro>(`${consulta} ${filtro} ORDER BY r.codigo`, busqueda ? [busqueda] : [])).rows;
 }
 
+export const registrosPorPagina = 30;
+
+export async function buscarRegistros(catalogo: Catalogo, busqueda: string, solicitada: number) {
+  const consulta = consultaCatalogo(catalogo);
+  const { rows: [resultado] } = await database().query<{ registros: Registro[]; total: number; pagina: number }>(`
+    WITH coincidencias AS (
+      ${consulta}
+      WHERE strpos(lower(r.codigo), lower($1)) > 0
+         OR strpos(translate(lower(r.nombre), 'áéíóúü', 'aeiouu'), translate(lower($1), 'áéíóúü', 'aeiouu')) > 0
+    ), resumen AS (
+      SELECT count(*)::int AS total,
+             least($2::int, greatest(1, (count(*)::int + $3::int - 1) / $3::int)) AS pagina
+      FROM coincidencias
+    )
+    SELECT total, pagina,
+      ARRAY(SELECT row_to_json(item) FROM (
+        SELECT * FROM coincidencias ORDER BY codigo
+        LIMIT $3 OFFSET ((resumen.pagina - 1) * $3)
+      ) item) AS registros
+    FROM resumen`, [busqueda, solicitada, registrosPorPagina]);
+  return resultado;
+}
+
 export async function obtenerRegistro(catalogo: Catalogo, id: number) {
   return (await database().query<Registro>(`${consultaCatalogo(catalogo)} WHERE r.id = $1`, [id])).rows[0];
 }
